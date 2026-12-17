@@ -1,0 +1,1367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronit | Full Stack Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #080b14;
+      --surface: #101522;
+      --surface2: #151c2c;
+      --text: #f3f5ff;
+      --muted: #929bb2;
+      --accent: #9b7bff;
+      --accent2: #4edcff;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    body.light {
+      --bg: #f4f6fc;
+      --surface: #ffffff;
+      --surface2: #edf0f8;
+      --text: #141a2b;
+      --muted: #667085;
+      --accent: #7047e8;
+      --accent2: #078eae;
+      --border: rgba(20,26,43,.12);
+      --shadow: 0 20px 50px rgba(30,40,80,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background .35s, color .35s;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading span {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 570px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    /* Loader */
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #080b14;
+      display: grid;
+      place-items: center;
+      color: white;
+      font: 700 25px "Space Grotesk";
+    }
+
+    #loader span {
+      color: #9b7bff;
+    }
+
+    /* Background effects */
+
+    .background-glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: .14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glow-one {
+      background: #865cff;
+      top: -150px;
+      left: -120px;
+    }
+
+    .glow-two {
+      background: #00bce5;
+      bottom: 0;
+      right: -160px;
+    }
+
+    /* Navbar */
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      border-bottom: 1px solid transparent;
+      transition: .3s;
+    }
+
+    header.scrolled {
+      background: var(--bg);
+      border-color: var(--border);
+      backdrop-filter: blur(15px);
+      box-shadow: var(--shadow);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .theme-btn, .menu-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .theme-btn:hover, .menu-btn:hover {
+      transform: rotate(10deg) scale(1.08);
+      border-color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Buttons */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+      transition: .3s;
+      box-shadow: 0 8px 25px rgba(155,123,255,.2);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(155,123,255,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .green-dot {
+      width: 8px;
+      height: 8px;
+      background: #40d99b;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #40d99b;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(100deg, var(--accent), var(--accent2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 550px;
+      margin: 25px 0 30px;
+      font-size: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-image-wrap {
+      perspective: 1000px;
+    }
+
+    .hero-image {
+      position: relative;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 30px;
+      transform: rotateY(-10deg) rotateX(5deg);
+      box-shadow: 0 25px 70px rgba(100,80,220,.25);
+      transition: .5s;
+    }
+
+    .hero-image:hover {
+      transform: rotateY(0) rotateX(0) translateY(-10px);
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 22px;
+      background: #123456;
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      background: rgba(8,11,20,.8);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+    }
+
+    .scroll-note {
+      color: var(--muted);
+      margin-top: 65px;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 15px;
+      transition: .35s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-7px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .info-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .info-box strong {
+      font-size: 15px;
+    }
+
+    /* Learning */
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .learning-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      border-radius: 16px;
+      transition: .35s;
+    }
+
+    .learning-card:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .learning-icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .learning-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .learning-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1000px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out, border-color .3s, box-shadow .2s ease;
+      will-change: transform;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: var(--accent);
+      filter: blur(100px);
+      opacity: 0;
+      top: -80px;
+      right: -80px;
+      transition: .4s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card:hover::before {
+      opacity: .3;
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .project-icon {
+      font-size: 35px;
+      margin: 25px 0 15px;
+      transform: translateZ(35px);
+    }
+
+    .project-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+      transform: translateZ(25px);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 70px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .project-tags span {
+      background: var(--surface2);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .project-link:hover {
+      gap: 15px;
+    }
+
+    /* Certificates */
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .certificate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .35s;
+    }
+.certificate-card {
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.certificate-card iframe {
+    pointer-events: none;
+}
+    .certificate-card:hover {
+      transform: translateY(-9px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .certificate-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface2);
+    }
+
+    .certificate-info {
+      padding: 20px;
+    }
+
+    .certificate-info h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .certificate-info p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      background: linear-gradient(120deg, #17152c, #102433);
+      border: 1px solid rgba(155,123,255,.3);
+      border-radius: 25px;
+      padding: 60px 25px;
+      text-align: center;
+      color: white;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(30px, 5vw, 45px);
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #b9bfd1;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .contact-box .btn {
+      background: white;
+      color: #17152c;
+      border-color: white;
+      box-shadow: none;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      transition: .3s;
+    }
+.certificate-card iframe {
+  width: 100%;
+  height: 220px;
+  border: none;
+  background: white;
+}
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* Back to top */
+
+    #backTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      z-index: 100;
+      transition: .3s;
+    }
+
+    #backTop:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Scroll reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media(max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr .8fr;
+        gap: 30px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 700px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        width: 90%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-wrap {
+        max-width: 370px;
+        margin: 15px auto 0;
+      }
+
+      .hero-image img {
+        height: 350px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .projects-grid, .certificate-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .scroll-note {
+        margin-top: 40px;
+      }
+    }
+
+    @media(max-width: 420px) {
+      .learning-grid, .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .project-card,
+      .certificate-card {
+        transition: transform 0.16s ease-out, box-shadow 0.2s ease, border-color 0.3s;
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">RONIT<span>.</span></div>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <!-- NAVBAR -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">RONIT<span>.</span></a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#learning">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+          <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-content">
+          <div class="availability">
+            <span class="green-dot"></span>
+            Student Developer | Learning & Building
+          </div>
+
+          <h1>
+            Hi, I'm <span>Ronit.</span><br>
+            Aspiring Full Stack Developer.
+          </h1>
+
+          <p class="hero-description">
+            I'm a student passionate about web development, technology
+            and building useful digital experiences. Currently learning,
+            experimenting and turning ideas into projects.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn">Explore My Work ↗</a>
+            <a href="#about" class="btn btn-outline">About Me</a>
+          </div>
+
+          <p class="scroll-note">SCROLL TO EXPLORE ↓</p>
+        </div>
+
+        <div class="hero-image-wrap">
+          <div class="hero-image">
+            <!-- Replace ronit.jpg with your photo filename -->
+            <img src="images/ronit-image.jpeg" alt="ronit">
+            <div class="image-label">Ronit | Developer in Progress</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span>Get to know me</span>
+        <h2>About <span class="accent">Me</span></h2>
+        <p>A little introduction about who I am and what I'm working towards.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3>Learning today. <span class="accent">Building tomorrow.</span></h3>
+
+          <p>
+            My name is Ronit. I'm currently studying in Class 11
+            (Commerce with Mathematics) and pursuing a diploma in
+            Full Stack Development at IANT, Rohini, New Delhi.
+          </p>
+
+          <p>
+            I enjoy creating websites and experimenting with HTML,
+            CSS and JavaScript. I am also learning jQuery and exploring
+            how frontend and backend technologies work together.
+          </p>
+
+          <p>
+            My goal is to become a Full Stack Developer, build real-world
+            applications and keep improving through practical projects.
+          </p>
+        </div>
+
+        <div class="info-grid reveal">
+          <div class="info-box">
+            <small>Name</small>
+            <strong>Ronit</strong>
+          </div>
+
+          <div class="info-box">
+            <small>Age</small>
+            <strong>15 Years</strong>
+          </div>
+
+          <div class="info-box">
+            <small>Education</small>
+            <strong>Class 11</strong>
+          </div>
+
+          <div class="info-box">
+            <small>Stream</small>
+            <strong>Commerce + Maths</strong>
+          </div>
+
+          <div class="info-box">
+            <small>Diploma</small>
+            <strong>Full Stack Development</strong>
+          </div>
+
+          <div class="info-box">
+            <small>Institute</small>
+            <strong>IANT, Rohini</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING -->
+  <section class="section" id="learning">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span>My learning journey</span>
+        <h2>Technologies I'm <span class="accent">Exploring</span></h2>
+        <p>Tools and technologies I'm learning and using in my projects.</p>
+      </div>
+
+      <div class="learning-grid">
+        <div class="learning-card reveal">
+          <div class="learning-icon">🌐</div>
+          <h3>HTML</h3>
+          <p>Building the structure of websites.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🎨</div>
+          <h3>CSS</h3>
+          <p>Styling, layouts, responsive design and animations.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">⚡</div>
+          <h3>JavaScript</h3>
+          <p>Adding logic and interactive features.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">✨</div>
+          <h3>jQuery</h3>
+          <p>Practising DOM manipulation and animations.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🗄️</div>
+          <h3>MySQL</h3>
+          <p>Learning database fundamentals.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🔧</div>
+          <h3>Git & GitHub</h3>
+          <p>Managing code and publishing projects.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">⚛️</div>
+          <h3>React</h3>
+          <p>A technology I plan to explore next.</p>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🚀</div>
+          <h3>Full Stack</h3>
+          <p>Working towards frontend and backend development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span>Things I've built</span>
+        <h2>My <span class="accent">Projects</span></h2>
+        <p>A collection of my practical work. Every project represents something I've learned.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <span class="project-number">PROJECT 01</span>
+          <div class="project-icon">📝</div>
+          <h3>To-Do List</h3>
+          <p>A task management application to add and organise everyday tasks.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a class="project-link" href="https://ronit-72z.github.io/To-do-list/" target="_blank" rel="noopener">View Project ↗</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-number">PROJECT 02</span>
+          <div class="project-icon">🧮</div>
+          <h3>Calculator</h3>
+          <p>A calculator project built to practise JavaScript logic and user interaction.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a class="project-link" href="https://ronit-72z.github.io/Calculator/" target="_blank" rel="noopener">View Project ↗</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-number">PROJECT 03</span>
+          <div class="project-icon">📊</div>
+          <h3>BMI Calculator</h3>
+          <p>A simple BMI calculator that takes height and weight as input.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a class="project-link" href="https://ronit-72z.github.io/Bmi-calculator/" target="_blank" rel="noopener">View Project ↗</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-number">PROJECT 04</span>
+          <div class="project-icon">🏛️</div>
+          <h3>UNESCO India</h3>
+          <p>An informational website exploring India's UNESCO heritage sites and culture.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a class="project-link" href="https://ronit-72z.github.io/UNESCO-INDIA/" target="_blank" rel="noopener">View Project ↗</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-number">PROJECT 05</span>
+          <div class="project-icon">✖️</div>
+          <h3>Multiplication Table</h3>
+          <p>A small interactive tool for generating multiplication tables.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <a class="project-link" href="https://ronit-72z.github.io/Multiplication-Table/" target="_blank" rel="noopener">View Project ↗</a>
+        </div>
+
+        <!-- Copy a project card here whenever you build a new project -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section" id="certificates">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span>Achievements & learning</span>
+        <h2>My <span class="accent">Certificates</span></h2>
+        <p>Certificates and accomplishments from my learning journey.</p>
+      </div>
+
+     <div class="certificate-grid">
+
+  <div class="certificate-card reveal">
+    <iframe src="certificates/Essentials of prompt engeering.pdf"></iframe>
+    <div class="certificate-info">
+      <h3>Essentials of Prompt Engineering</h3>
+      <p>Issued by: AWS</p>
+      <a href="certificates/Essentials of prompt engeering.pdf"
+         target="_blank">View Certificate ↗</a>
+    </div>
+  </div>
+
+  <div class="certificate-card reveal">
+    <iframe src="certificates/Fundamentals of genrative AI.pdf"></iframe>
+    <div class="certificate-info">
+      <h3>Fundamentals of Generative AI</h3>
+      <p>Issued by: AWS</p>
+      <a href="certificates/Fundamentals of genrative AI.pdf"
+         target="_blank">View Certificate ↗</a>
+    </div>
+  </div>
+
+  <div class="certificate-card reveal">
+    <iframe src="certificates/Fundamentals of Machine and artificial intelligence.pdf"></iframe>
+    <div class="certificate-info">
+      <h3>Fundamentals of Machine and Artificial Intelligence</h3>
+      <p>Issued by: AWS</p>
+      <a href="certificates/Fundamentals of Machine and artificial intelligence.pdf"
+         target="_blank">View Certificate ↗</a>
+    </div>
+  </div>
+
+  <div class="certificate-card reveal">
+    <iframe src="certificates/Planning a Generative AI.pdf"></iframe>
+    <div class="certificate-info">
+      <h3>Planning a Generative AI</h3>
+      <p>Issued by: AWS</p>
+      <a href="certificates/Planning a Generative AI.pdf"
+         target="_blank">View Certificate ↗</a>
+    </div>
+  </div>
+
+</div>
+
+      <!-- Copy a certificate-card block to add more certificates -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>Let's Connect.</h2>
+        <p>
+          I'm learning, building and growing as a developer.
+          Follow my journey and check out my work.
+        </p>
+        <a class="btn" href="https://www.instagram.com/mr.ronit_90?gwpx=MzRiOWdzNDd5N3Nm" target="_blank" rel="noopener">
+          Find Me on Instagram ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <a href="#home" class="logo">RONIT<span>.</span></a>
+          <p>© 2026 Ronit. Built with HTML, CSS, JavaScript & jQuery.</p>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.instagram.com/mr.ronit_90?gwpx=MzRiOWdzNDd5N3Nm" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="#" title="Coming soon">LinkedIn · Coming Soon</a>
+          <a href="#" title="Coming soon">GitHub · Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    $(document).ready(function () {
+
+      // 1. PAGE LOADER
+      $("#loader").delay(700).fadeOut(500);
+
+      // 2. MOBILE MENU
+      $("#menuToggle").click(function () {
+        $(".nav-links").stop(true, true).slideToggle(300);
+      });
+
+      $(".nav-links a").click(function () {
+        $(".nav-links").slideUp(250);
+      });
+
+      // 3. NAVBAR SCROLL EFFECT
+      $(window).on("scroll", function () {
+        if ($(this).scrollTop() > 50) {
+          $("#header").addClass("scrolled");
+        } else {
+          $("#header").removeClass("scrolled");
+        }
+
+        // Back to top button
+        if ($(this).scrollTop() > 400) {
+          $("#backTop").fadeIn(250);
+        } else {
+          $("#backTop").fadeOut(250);
+        }
+
+        // Scroll reveal
+        $(".reveal").each(function () {
+          let elementTop = $(this).offset().top;
+          let windowBottom = $(window).scrollTop() + $(window).height();
+
+          if (windowBottom > elementTop + 60) {
+            $(this).addClass("show");
+          }
+        });
+      });
+
+      // 4. THEME SWITCHER
+      let savedTheme = localStorage.getItem("ronit-theme");
+
+      if (savedTheme === "light") {
+        $("body").addClass("light");
+        $("#themeToggle").text("☾");
+      }
+
+      $("#themeToggle").click(function () {
+        $("body").toggleClass("light");
+
+        if ($("body").hasClass("light")) {
+          $(this).text("☾");
+          localStorage.setItem("ronit-theme", "light");
+        } else {
+          $(this).text("☀");
+          localStorage.setItem("ronit-theme", "dark");
+        }
+      });
+
+      // 5. 3D PROJECT CARD HOVER
+      $(".project-card").on("mousemove", function(e) {
+        let rect = this.getBoundingClientRect();
+
+        let x = e.clientX - rect.left;
+        let y = e.clientY - rect.top;
+
+        let centerX = rect.width / 2;
+        let centerY = rect.height / 2;
+
+        let rotateX = ((y - centerY) / centerY) * -10;
+        let rotateY = ((x - centerX) / centerX) * 10;
+
+        $(this).css({
+          "transform": "perspective(1000px) rotateX(" + rotateX +
+            "deg) rotateY(" + rotateY + "deg) scale3d(1.03,1.03,1.03)",
+          "box-shadow": "0 20px 45px rgba(120,80,255,0.25)"
+        });
+      });
+
+      $(".project-card").on("mouseleave", function() {
+        $(this).css({
+          "transform": "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)",
+          "box-shadow": ""
+        });
+      });
+
+      // 3D CERTIFICATE HOVER EFFECT
+
+$(".certificate-card").on("mousemove", function(e) {
+
+    let rect = this.getBoundingClientRect();
+
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+
+    let centerX = rect.width / 2;
+    let centerY = rect.height / 2;
+
+    let rotateX = ((y - centerY) / centerY) * -12;
+    let rotateY = ((x - centerX) / centerX) * 12;
+
+    $(this).css({
+        "transform":
+        "perspective(1000px) rotateX(" + rotateX +
+        "deg) rotateY(" + rotateY + "deg) scale(1.04)",
+
+        "box-shadow": "0 25px 50px rgba(120, 80, 255, 0.25)"
+    });
+
+});
+
+$(".certificate-card").on("mouseleave", function() {
+
+    $(this).css({
+        "transform": "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)",
+        "box-shadow": ""
+    });
+
+});
+
+      // MOBILE 3D TOUCH EFFECT
+      // Touching and moving a finger over a card tilts it in 3D.
+      if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+        $(".project-card, .certificate-card").on("touchstart touchmove", function(e) {
+          let touch = e.originalEvent.touches[0];
+          if (!touch) return;
+
+          let rect = this.getBoundingClientRect();
+          let x = touch.clientX - rect.left;
+          let y = touch.clientY - rect.top;
+
+          let centerX = rect.width / 2;
+          let centerY = rect.height / 2;
+
+          let rotateX = ((y - centerY) / centerY) * -8;
+          let rotateY = ((x - centerX) / centerX) * 8;
+
+          $(this).css({
+            "transform": "perspective(900px) rotateX(" + rotateX +
+              "deg) rotateY(" + rotateY + "deg) scale3d(1.02,1.02,1.02)",
+            "box-shadow": "0 18px 35px rgba(120,80,255,0.22)"
+          });
+        });
+
+        $(".project-card, .certificate-card").on("touchend touchcancel", function() {
+          $(this).css({
+            "transform": "",
+            "box-shadow": ""
+          });
+        });
+      }
+
+      // 6. BUTTON MAGNETIC EFFECT
+      $(".btn").on("mousemove", function (e) {
+        let rect = this.getBoundingClientRect();
+
+        let x = e.clientX - rect.left - rect.width / 2;
+        let y = e.clientY - rect.top - rect.height / 2;
+
+        $(this).css("transform", "translate(" + x * 0.08 + "px," + y * 0.12 + "px)");
+      });
+
+      $(".btn").on("mouseleave", function () {
+        $(this).css("transform", "translate(0,0)");
+      });
+
+      // 7. BACK TO TOP
+      $("#backTop").click(function () {
+        $("html, body").animate({ scrollTop: 0 }, 700);
+      });
+
+      // 8. TRIGGER REVEAL FOR ELEMENTS ALREADY IN VIEW
+      $(window).trigger("scroll");
+
+    });
+  </script>
+
+</body>
+</html>
